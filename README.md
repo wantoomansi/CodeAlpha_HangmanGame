@@ -1,37 +1,81 @@
 
-import random
 
-words = ["apple", "tiger", "chair", "pizza", "robot"]
+# 🎮 Hangman Game
 
-word = random.choice(words)
-guessed = []
-attempts = 6
+A simple and interactive **Hangman Game** built using Python. The player has to guess the hidden word one letter at a time before running out of attempts.
 
-print("Welcome to Hangman!")
+## ✨ Features
 
-while attempts > 0:
-    display = ""
+* 🎯 Random word selection
+* 🔤 Letter-by-letter guessing
+* ❤️ Limited number of attempts
+* 📊 Displays guessed letters
+* 🏆 Win/Lose detection
+* 🐍 Built with Python
 
-    for letter in word:
-        if letter in guessed:
-            display += letter + " "
-        else:
-            display += "_ "
+## 🚀 Getting Started
 
-    print(display)
+### Prerequisites
 
-    if "_" not in display:
-        print("You Won!")
-        break
+* Python 3.x installed on your system
 
-    guess = input("Enter a letter: ").lower()
+### Installation
 
-    if guess in word:
-        guessed.append(guess)
-        print("Correct!")
-    else:
-        attempts -= 1
-        print("Wrong! Attempts left:", attempts)
+1. Clone the repository:
 
-if attempts == 0:
-    print("Game Over! Word was:", word)
+```bash
+git clone https://github.com/your-username/hangman-game.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd hangman-game
+```
+
+3. Run the program:
+
+```bash
+python hangman.py
+```
+
+## 🎮 How to Play
+
+1. The game randomly selects a word.
+2. Guess one letter at a time.
+3. Correct guesses reveal the letter's position.
+4. Incorrect guesses reduce your remaining attempts.
+5. Guess the complete word before all attempts are used.
+
+## 📂 Project Structure
+
+```text
+hangman-game/
+│
+├── hangman.py
+├── words.txt
+└── README.md
+```
+
+## 🛠 Technologies Used
+
+* Python
+* Random Module
+* String Handling
+
+## 📸 Output Example
+
+```text
+Word: _ _ _ _ _
+Guess a letter: a
+
+Correct Guess!
+
+Word: _ a _ _ _
+```
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+
